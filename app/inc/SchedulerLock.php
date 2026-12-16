@@ -41,7 +41,9 @@ final class SchedulerLock
     public function __construct(?Connection $connection = null)
     {
         $c = $connection ?? new Connection(database: 'gc2scheduler', pgbouncer: false);
-        $dsn = "pgsql:dbname={$c->database};host={$c->host};port={$c->port};client_encoding=UTF8";
+        # We need to force connection onto the session-based pgbouncer
+        #$dsn = "pgsql:dbname={$c->database};host={$c->host};port={$c->port};client_encoding=UTF8";
+        $dsn = "pgsql:dbname={$c->database};host=pgbouncer;port=5432;client_encoding=UTF8";
         $this->pdo = new PDO($dsn, $c->user, $c->password, [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_EMULATE_PREPARES => true,
